@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cuenta atrás - Steel Ball Run</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>⏳ Cuenta atrás para Steel Ball Run</h1>
+    <div id="countdown">Cargando...</div>
+    <div class="label">¡Prepárate para la carrera más épica!</div>
+</div>
+
+<script>
+    // Cambia esta fecha cuando haya anuncio oficial
+    const releaseDate = new Date("2026-03-19T00:00:00").getTime();
+
+    const countdownElement = document.getElementById("countdown");
+
+    const interval = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = releaseDate - now;
+
+        if (distance <= 0) {
+            clearInterval(interval);
+            countdownElement.innerHTML = "🎉 ¡Ya ha salido Steel Ball Run!";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownElement.innerHTML = 
+            `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+</script>
+
+</body>
+</html>
